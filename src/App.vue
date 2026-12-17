@@ -88,6 +88,7 @@ provide('appStatus', { backendOk, backendText, loadError })
 }
 
 .shell {
+  height: 100dvh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
