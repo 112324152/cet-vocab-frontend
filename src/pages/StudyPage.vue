@@ -78,6 +78,14 @@ onMounted(loadToday)
       <WordCard v-if="currentWord" :word="currentWord" @ask="openChat" />
       <p v-else class="loading">正在加载…</p>
       <ActionBar :disabled="busy" @mark="onMark" />
+      <RouterLink to="/expedition" class="expedition-entry">
+        <span class="entry-mark" aria-hidden="true">✦</span>
+        <span class="entry-copy">
+          <strong>词境远征</strong>
+          <span>把今天的词，带进一场 3–5 分钟的三境远征</span>
+        </span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </RouterLink>
     </template>
 
     <ChatPanel
@@ -134,7 +142,66 @@ onMounted(loadToday)
 
 .load-error { color: #991b1b; }
 
+.expedition-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #f8fafc;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.18), transparent 35%),
+    linear-gradient(120deg, #111827, #1e1b4b);
+  box-shadow: 0 10px 24px -18px rgba(30, 27, 75, 0.8);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.expedition-entry:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -18px rgba(30, 27, 75, 0.9);
+}
+
+.entry-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #fcd34d;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(253, 230, 138, 0.22);
+  font-size: 18px;
+}
+
+.entry-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.entry-copy strong { font-size: 13px; font-weight: 650; letter-spacing: 0.03em; }
+.entry-copy span { color: #cbd5e1; font-size: 11px; line-height: 1.55; }
+
+.entry-arrow {
+  flex: 0 0 auto;
+  color: #fcd34d;
+  font-size: 19px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.expedition-entry:hover .entry-arrow { transform: translateX(4px); }
+
 @media (min-width: 769px) {
   .study { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expedition-entry, .entry-arrow { transition: none; }
 }
 </style>

@@ -6,6 +6,7 @@ const router = useRouter()
 
 const tabs = [
   { path: '/', label: '学习', icon: '📖' },
+  { path: '/expedition', label: '远征', icon: '🧭' },
   { path: '/records', label: '记录', icon: '📅' },
   { path: '/reader', label: '阅读', icon: '📄' },
   { path: '/collected', label: '收集', icon: '⭐' },
